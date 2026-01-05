@@ -1,0 +1,75 @@
+openapi: "3.0.2"
+info:
+  title: Tooki Metrics and Indicators Backend
+  version: "1.0"
+servers:
+  - url: https://tooki.aipo-imda.net
+components:
+  securitySchemes: {}
+security:
+  - {}
+tags:
+  - name: Metric
+paths:
+  /metric:
+    post:
+      tags:
+        - Metric
+      summary: Submit a metric
+      description: Do not wait for a response in your application unless debugging. If metrics are not appearing in dashboard, consult admin. It's usually a payload error.
+      requestBody:
+        description: TBD
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - metric_group_id
+                - version
+                - metric_name
+              type: object
+              properties:
+                metric_group_id:
+                  example: "aipo_gptx_biz_metrics"
+                  type: string
+                version:
+                  example: "0.1.2"
+                  type: string
+                metric_name:
+                  example: "time_to_submit"
+                  type: string
+                user_id:
+                  example: "2314-1321-213"
+                  type: string
+                metric_id:
+                  example: "21321-423-324"
+                  type: string
+                metric_timestamp:
+                  example: "Dec 25,2022 18:20"
+                  type: string
+                value_str:
+                  example: "pineapple"
+                  type: string
+                value_num:
+                  example: "0.12"
+                  type: number
+                flag:
+                  example: "exp-a-red"
+                  type: string
+                attributes:
+                  example: '{"car":{"tyres":5}}'
+                  type: string
+
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: string
+                example: "Submitted"
+
+        "400":
+          description: Client error with message
+        "500":
+          description: Server error with message

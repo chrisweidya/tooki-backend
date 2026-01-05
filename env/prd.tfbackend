@@ -1,0 +1,4 @@
+region         = "ap-southeast-1"
+bucket         = "s3-aipo-cloud-dev-pub-tf-state"
+dynamodb_table = "ddb-aipo-cloud-dev-pub-tf-state"
+key            = "aipo/swe/multi/tooki-api/state"

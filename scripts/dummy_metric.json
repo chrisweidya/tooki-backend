@@ -1,0 +1,11 @@
+{
+  "metric_group_id": "aipo_gptx_biz_metrics",
+  "version": "0",
+  "user_id": "user123",
+  "metric_id": "meid123",
+  "metric_name": "mname",
+  "metric_timestamp": "2011-10-05T14:48:00.000Z",
+  "value_num": 100,
+  "flag": "flag",
+  "metadata": "24324"
+}
